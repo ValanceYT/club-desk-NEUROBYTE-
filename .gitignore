@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+dist-ssr/
+
+# Environment files (never commit local secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs and editor/OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Legacy local database files from the original starter
+data/*.sqlite*

@@ -1,0 +1,203 @@
+/**
+ * Global design tokens and base styles for Club Desk.
+ *
+ * The visual system is intentionally restrained: Apple-like neutral surfaces,
+ * one blue accent, semantic status colors, hairline borders, and layered ambient
+ * shadows. All color channels live in CSS variables so light/dark mode share the
+ * same Tailwind utilities.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surfaces */
+  --canvas: 245 245 247; /* #F5F5F7 */
+  --surface: 255 255 255;
+  --surface-secondary: 251 251 253; /* #FBFBFD */
+  --surface-tertiary: 242 242 247;
+
+  /* Ink */
+  --ink: 29 29 31; /* #1D1D1F */
+  --muted: 110 110 115; /* #6E6E73 */
+  --faint: 134 134 139; /* #86868B */
+  --hairline: rgba(0, 0, 0, 0.08);
+
+  /* Accent + semantic colors */
+  --accent: 0 113 227; /* #0071E3 Apple Blue */
+  --accent-strong: 0 82 163;
+  --accent-soft: 232 242 254;
+  --success: 52 199 89; /* #34C759 */
+  --success-strong: 28 124 60;
+  --success-soft: 232 248 238;
+  --warning: 255 159 10; /* #FF9F0A */
+  --warning-strong: 154 84 0;
+  --warning-soft: 255 247 232;
+  --danger: 255 59 48; /* #FF3B30 */
+  --danger-strong: 200 30 25;
+  --danger-soft: 255 236 235;
+
+  /* Multi-layered ambient shadows, not heavy drops */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.035), 0 6px 20px rgba(0, 0, 0, 0.04);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.08);
+  --shadow-popover: 0 2px 8px rgba(0, 0, 0, 0.06), 0 18px 48px rgba(0, 0, 0, 0.16);
+}
+
+.dark {
+  --canvas: 0 0 0; /* #000000 */
+  --surface: 28 28 30; /* #1C1C1E */
+  --surface-secondary: 20 20 22;
+  --surface-tertiary: 44 44 46; /* #2C2C2E */
+
+  --ink: 245 245 247;
+  --muted: 161 161 166;
+  --faint: 142 142 147;
+  --hairline: rgba(255, 255, 255, 0.1);
+
+  --accent: 10 132 255; /* #0A84FF */
+  --accent-strong: 110 181 255;
+  --accent-soft: 15 42 71;
+  --success: 48 209 88;
+  --success-strong: 143 224 174;
+  --success-soft: 18 48 31;
+  --warning: 255 159 10;
+  --warning-strong: 255 200 121;
+  --warning-soft: 58 41 18;
+  --danger: 255 69 58;
+  --danger-strong: 255 138 132;
+  --danger-soft: 58 20 20;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.5), 0 18px 44px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 2px 8px rgba(0, 0, 0, 0.55), 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    background: rgb(var(--canvas));
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI',
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: rgb(var(--ink));
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.2);
+    color: rgb(var(--ink));
+  }
+}
+
+@layer utilities {
+  /* Numbers in metrics and dates align vertically, Apple-style. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Thin, unobtrusive scrollbars for desktop surfaces. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--faint) / 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--faint) / 0.3);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Native focus ring remains visible when a component intentionally uses a
+   custom ring; this keeps keyboard navigation honest. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
